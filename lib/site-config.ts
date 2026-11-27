@@ -79,7 +79,6 @@ export const SITE_CONFIG = {
   tagline: "YOUR GAME. YOUR LOOP.",
   footerStatement: ["GOOD GAMES.", "GREAT COMPANY.", "ALWAYS LOOP 8."],
   navLinks: [
-    { label: "Home", href: "#top" },
     { label: "Experiences", href: "#experiences" },
     { label: "Table Games", href: "#table-games" },
     { label: "Workspace", href: "#workspace" },

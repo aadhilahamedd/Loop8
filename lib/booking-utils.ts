@@ -19,6 +19,7 @@ export interface BookingRequestPayload {
   gameKey: BookingGameKey;
   gameLabel: string;
   unit: string;
+  unitCount: number;
   dateISO: string;
   dateFormatted: string;
   startTime: string;
@@ -81,6 +82,36 @@ export function formatHour12(hour24: number): string {
   const suffix = normalized >= 12 ? "PM" : "AM";
   const hour12 = normalized % 12 === 0 ? 12 : normalized % 12;
   return `${hour12}:00 ${suffix}`;
+}
+
+/**
+ * Formats YYYY-MM-DD into short chip parts for quick mobile date selection.
+ */
+export function getDateChipParts(dateISO: string, todayISO: string) {
+  const [y, m, d] = dateISO.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const weekday = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "UTC",
+    weekday: "short",
+  }).format(dt);
+  const month = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "UTC",
+    month: "short",
+  }).format(dt);
+
+  const tomorrowISO = addDaysToISODate(todayISO, 1);
+  const badge =
+    dateISO === todayISO
+      ? "Today"
+      : dateISO === tomorrowISO
+      ? "Tomorrow"
+      : weekday;
+
+  return {
+    badge,
+    dayNum: String(d),
+    month,
+  };
 }
 
 /**

@@ -27,6 +27,7 @@ import {
   formatDisplayDate,
   formatHour12,
   getAvailableHourlySlots,
+  getDateChipParts,
   getShopNow,
 } from "@/lib/booking-utils";
 
@@ -43,13 +44,20 @@ interface BookingSectionProps {
   standalone?: boolean;
 }
 
+interface UnitOption {
+  id: string;
+  label: string;
+  summaryLabel: string;
+  count: number;
+}
+
 export function BookingSection({ standalone = false }: BookingSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const { booking, contact } = SITE_CONFIG;
 
   const [referenceNow, setReferenceNow] = useState<Date | null>(null);
   const [gameKey, setGameKey] = useState<BookingGameKey>("pool");
-  const [unit, setUnit] = useState<string>(booking.categories.pool.units[0]);
+  const [selectedUnitId, setSelectedUnitId] = useState<string>("0");
   const [customDate, setCustomDate] = useState<string | null>(null);
   const [selectedStartHour, setSelectedStartHour] = useState<number | null>(null);
   const [customerName, setCustomerName] = useState("");
@@ -58,7 +66,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
   const [submittedRequest, setSubmittedRequest] =
     useState<BookingRequestPayload | null>(null);
 
-  // Sync live shop clock via timer subscription (Next.js 16 Cache Components & React 19 lint safe)
+  // Sync live shop clock via timer subscription (Next.js 16 Cache Components & React 19 safe)
   useEffect(() => {
     const syncClock = () => setReferenceNow(new Date());
     const initTimer = window.setTimeout(syncClock, 0);
@@ -90,7 +98,36 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
     [shopTodayISO, booking.maxAdvanceDays]
   );
 
+  // Quick-select upcoming 7 days (starting from today if slots remain, else tomorrow)
+  const quickDates = useMemo(() => {
+    if (!defaultDateISO) return [];
+    return Array.from({ length: 7 }, (_, i) =>
+      addDaysToISODate(defaultDateISO, i)
+    );
+  }, [defaultDateISO]);
+
   const activeCategory = booking.categories[gameKey];
+
+  // Unit options: single table/console OR both together
+  const unitOptions = useMemo<UnitOption[]>(() => {
+    const [first, second] = activeCategory.units;
+    const plural = gameKey === "pool" ? "Tables" : "Consoles";
+    return [
+      { id: "0", label: first, summaryLabel: first, count: 1 },
+      { id: "1", label: second, summaryLabel: second, count: 1 },
+      {
+        id: "both",
+        label: `Both ${plural} (${first} & ${second})`,
+        summaryLabel: `${first} & ${second} (2 ${plural})`,
+        count: 2,
+      },
+    ];
+  }, [activeCategory.units, gameKey]);
+
+  const activeUnitOption =
+    unitOptions.find((u) => u.id === selectedUnitId) ?? unitOptions[0];
+
+  const totalAmount = activeCategory.pricePerHour * activeUnitOption.count;
 
   const availableSlots = useMemo(() => {
     if (!selectedDate || !referenceNow) return [];
@@ -116,16 +153,17 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
 
       gsap.fromTo(
         ".booking-reveal",
-        { y: 28, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.75,
-          stagger: 0.08,
-          ease: "power3.out",
+          duration: 0.65,
+          stagger: 0.07,
+          ease: "power2.out",
+          force3D: true,
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 82%",
+            start: "top 86%",
             once: true,
           },
         }
@@ -136,10 +174,11 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
 
   const handleCategoryChange = (nextKey: BookingGameKey) => {
     setGameKey(nextKey);
-    setUnit(booking.categories[nextKey].units[0]);
+    setSelectedUnitId("0");
   };
 
   const handleDateChange = (nextDate: string) => {
+    if (!nextDate) return;
     setCustomDate(nextDate);
     setSelectedStartHour(null);
     setErrors((prev) => ({ ...prev, date: undefined, slot: undefined }));
@@ -180,13 +219,14 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
       customerPhone: cleanedPhone,
       gameKey,
       gameLabel: activeCategory.label,
-      unit,
+      unit: activeUnitOption.summaryLabel,
+      unitCount: activeUnitOption.count,
       dateISO: selectedDate,
       dateFormatted: formatDisplayDate(selectedDate),
       startTime: activeSlot!.startLabel,
       endTime: activeSlot!.endLabel,
       durationHours: booking.durationHours,
-      totalAmount: activeCategory.pricePerHour,
+      totalAmount,
       currency: activeCategory.currency,
     };
 
@@ -202,18 +242,17 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
     <section
       id="booking"
       ref={sectionRef}
-      className={`relative w-full overflow-hidden border-y border-[#2B9B62]/20 bg-[#080F0B] felt-texture ${
+      className={`relative w-full overflow-x-clip border-y border-[#2B9B62]/20 bg-[#080F0B] felt-texture ${
         standalone ? "py-10 sm:py-16 lg:py-24" : "py-16 sm:py-24 lg:py-32"
       }`}
     >
-      {/* Pure radial gradient ambient glow (zero CSS blur) */}
+      {/* Pure radial gradient ambient glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_35%_at_50%_0%,rgba(23,107,69,0.22),transparent_65%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
-        {/* Back link when on dedicated /booking page */}
         {standalone && (
           <div className="mb-6">
             <Link
@@ -249,8 +288,8 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
 
           <div className="booking-reveal max-w-md space-y-2">
             <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-[#F3F2E9]/76">
-              Reserve an 8-Ball Pool table or a PS5 console for a full 1-hour
-              session.
+              Reserve an 8-Ball Pool table or a PS5 console — single or both
+              together — for a full 1-hour session.
             </p>
             <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#8B918A]">
               HOURS ({booking.timezoneLabel}):{" "}
@@ -276,17 +315,17 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
             {!submittedRequest ? (
               <motion.form
                 key="booking-form"
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.35 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
                 onSubmit={handleSubmit}
                 noValidate
                 className="grid gap-7 sm:gap-10 lg:grid-cols-12"
               >
-                {/* Left Column: Game, Unit, Date, Time */}
-                <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-                  {/* 1. Select Game Category (compact 2-col on mobile!) */}
+                {/* Left Column: Game, Table/Console, Date, Time */}
+                <div className="lg:col-span-7 min-w-0 space-y-6 sm:space-y-8">
+                  {/* 1. Select Game Category */}
                   <div>
                     <label className="mb-2.5 sm:mb-3 block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A6FF6B]">
                       01 · SELECT GAME
@@ -303,11 +342,11 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                             onClick={() => handleCategoryChange(key)}
                             className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border p-3.5 sm:p-5 text-left transition-all ${
                               active
-                                ? "border-[#A6FF6B]/60 bg-[#176B45]/28 text-[#F3F2E9] shadow-[0_0_24px_rgba(43,155,98,0.22)]"
-                                : "border-[#F3F2E9]/12 bg-[#080A08]/75 text-[#8B918A] hover:border-[#2B9B62]/50 hover:text-[#F3F2E9]"
+                                ? "border-[#A6FF6B]/60 bg-[#176B45]/28 text-[#F3F2E9]"
+                                : "border-[#F3F2E9]/12 bg-[#080A08]/80 text-[#8B918A] hover:border-[#2B9B62]/50 hover:text-[#F3F2E9]"
                             }`}
                           >
-                            <div>
+                            <div className="min-w-0">
                               <span className="block text-sm sm:text-lg font-semibold text-[#F3F2E9]">
                                 {cat.label}
                               </span>
@@ -337,59 +376,112 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                     </div>
                   </div>
 
-                  {/* 2. Select Table or Console */}
+                  {/* 2. Select Table or Console (Single or Both Together!) */}
                   <div>
                     <label className="mb-2.5 sm:mb-3 block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A6FF6B]">
                       02 · {activeCategory.unitLabel.toUpperCase()}
                     </label>
-                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
-                      {activeCategory.units.map((u) => {
-                        const active = unit === u;
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                      {unitOptions.map((opt) => {
+                        const active = activeUnitOption.id === opt.id;
+                        const isBoth = opt.count === 2;
                         return (
                           <motion.button
-                            key={u}
+                            key={opt.id}
                             type="button"
                             whileTap={{ scale: 0.98 }}
-                            onClick={() => setUnit(u)}
-                            className={`min-h-[48px] rounded-xl border px-3 py-3 text-sm font-semibold tracking-wide transition-all ${
+                            onClick={() => setSelectedUnitId(opt.id)}
+                            className={`flex min-h-[48px] items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-left text-xs sm:text-sm font-semibold transition-all ${
+                              isBoth ? "col-span-2" : ""
+                            } ${
                               active
                                 ? "border-[#2B9B62] bg-[#2B9B62] text-[#080A08]"
-                                : "border-[#F3F2E9]/12 bg-[#080A08]/75 text-[#F3F2E9]/82 hover:border-[#2B9B62]/50"
+                                : "border-[#F3F2E9]/12 bg-[#080A08]/80 text-[#F3F2E9]/85 hover:border-[#2B9B62]/50"
                             }`}
                           >
-                            {u}
+                            <span>{opt.label}</span>
+                            <span
+                              className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] ${
+                                active
+                                  ? "bg-[#080A08]/20 text-[#080A08]"
+                                  : "bg-[#176B45]/30 text-[#A6FF6B]"
+                              }`}
+                            >
+                              {activeCategory.currency}
+                              {activeCategory.pricePerHour * opt.count}
+                            </span>
                           </motion.button>
                         );
                       })}
                     </div>
                   </div>
 
-                  {/* 3. Select Booking Date */}
-                  <div>
+                  {/* 3. Select Booking Date (Mobile-First Quick Chips + Rock-Solid Date Input) */}
+                  <div className="min-w-0">
                     <label
                       htmlFor="booking-date"
                       className="mb-2.5 sm:mb-3 block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A6FF6B]"
                     >
                       03 · SELECT DATE
                     </label>
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3">
-                      <div className="relative flex-1 w-full">
-                        <Calendar className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2B9B62]" />
-                        <input
-                          id="booking-date"
-                          type="date"
-                          min={shopTodayISO}
-                          max={maxDateISO}
-                          value={selectedDate}
-                          onChange={(e) => handleDateChange(e.target.value)}
-                          className="w-full min-h-[48px] rounded-xl border border-[#F3F2E9]/15 bg-[#080A08] py-3 pl-10 pr-3.5 text-base sm:text-sm text-[#F3F2E9] focus:border-[#A6FF6B] focus:outline-none [color-scheme:dark]"
-                        />
+
+                    {/* Tactile Horizontal Date Chips */}
+                    {quickDates.length > 0 && shopTodayISO && (
+                      <div className="mb-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        {quickDates.map((iso) => {
+                          const chip = getDateChipParts(iso, shopTodayISO);
+                          const isSelected = selectedDate === iso;
+                          return (
+                            <button
+                              key={iso}
+                              type="button"
+                              onClick={() => handleDateChange(iso)}
+                              className={`flex min-w-[74px] shrink-0 flex-col items-center justify-center rounded-xl border px-2.5 py-2.5 text-center transition-all ${
+                                isSelected
+                                  ? "border-[#A6FF6B] bg-[#176B45] text-[#F3F2E9]"
+                                  : "border-[#F3F2E9]/12 bg-[#080A08]/80 text-[#8B918A] hover:border-[#2B9B62]/50 hover:text-[#F3F2E9]"
+                              }`}
+                            >
+                              <span
+                                className={`font-mono text-[9px] uppercase tracking-[0.12em] ${
+                                  isSelected ? "text-[#A6FF6B]" : "text-[#8B918A]"
+                                }`}
+                              >
+                                {chip.badge}
+                              </span>
+                              <span className="mt-0.5 text-base font-bold leading-tight text-[#F3F2E9]">
+                                {chip.dayNum}
+                              </span>
+                              <span className="font-mono text-[10px] uppercase text-[#F3F2E9]/70">
+                                {chip.month}
+                              </span>
+                            </button>
+                          );
+                        })}
                       </div>
-                      <div className="rounded-xl border border-[#F3F2E9]/10 bg-[#111511]/80 px-3.5 py-3 text-center sm:text-left font-mono text-xs text-[#F3F2E9]/85">
+                    )}
+
+                    {/* Clean Custom-Framed Native Date Picker (No iOS/Android Overflow) */}
+                    <div className="relative flex h-12 w-full items-center overflow-hidden rounded-xl border border-[#F3F2E9]/15 bg-[#080A08] px-3.5 focus-within:border-[#A6FF6B]">
+                      <Calendar className="mr-2.5 h-4 w-4 shrink-0 text-[#2B9B62]" />
+                      <span className="flex-1 truncate text-sm text-[#F3F2E9]">
                         {selectedDate
                           ? formatDisplayDate(selectedDate)
-                          : "Loading date..."}
-                      </div>
+                          : "Choose a date"}
+                      </span>
+                      <span className="ml-2 shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[#A6FF6B]">
+                        Change
+                      </span>
+                      <input
+                        id="booking-date"
+                        type="date"
+                        min={shopTodayISO}
+                        max={maxDateISO}
+                        value={selectedDate}
+                        onChange={(e) => handleDateChange(e.target.value)}
+                        aria-label="Choose booking date"
+                        className="absolute inset-0 h-full w-full cursor-pointer opacity-0 [color-scheme:dark]"
+                      />
                     </div>
                     {errors.date && (
                       <p className="mt-2 text-xs text-red-400">{errors.date}</p>
@@ -424,9 +516,9 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                                   slot: undefined,
                                 }));
                               }}
-                              className={`flex min-h-[56px] flex-col items-center justify-center rounded-xl border px-2 py-2.5 text-center transition-all ${
+                              className={`flex min-h-[54px] flex-col items-center justify-center rounded-xl border px-2 py-2.5 text-center transition-all ${
                                 selected
-                                  ? "border-[#A6FF6B] bg-[#176B45] text-[#F3F2E9] shadow-[0_0_18px_rgba(166,255,107,0.2)]"
+                                  ? "border-[#A6FF6B] bg-[#176B45] text-[#F3F2E9]"
                                   : "border-[#F3F2E9]/12 bg-[#080A08]/80 text-[#F3F2E9]/85 hover:border-[#2B9B62]/60"
                               }`}
                             >
@@ -469,21 +561,21 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                 </div>
 
                 {/* Right Column: Customer Info, Summary & Submit */}
-                <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-[#F3F2E9]/10 bg-[#080A08]/80 p-4 sm:p-7">
+                <div className="lg:col-span-5 min-w-0 flex flex-col justify-between rounded-2xl border border-[#F3F2E9]/10 bg-[#080A08]/85 p-4 sm:p-7">
                   <div className="space-y-4 sm:space-y-5">
                     <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A6FF6B]">
                       05 · YOUR DETAILS
                     </p>
 
-                    {/* Customer Name (text-base on mobile prevents iOS Safari auto-zoom) */}
-                    <div>
+                    {/* Customer Name */}
+                    <div className="min-w-0">
                       <label
                         htmlFor="customer-name"
                         className="mb-1.5 block text-xs font-medium text-[#F3F2E9]/80"
                       >
                         Full Name
                       </label>
-                      <div className="relative">
+                      <div className="relative w-full">
                         <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8B918A]" />
                         <input
                           id="customer-name"
@@ -495,7 +587,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                             setCustomerName(e.target.value);
                             setErrors((prev) => ({ ...prev, name: undefined }));
                           }}
-                          className="w-full min-h-[48px] rounded-xl border border-[#F3F2E9]/14 bg-[#111511] py-3 pl-10 pr-4 text-base sm:text-sm text-[#F3F2E9] placeholder:text-[#8B918A]/70 focus:border-[#A6FF6B] focus:outline-none"
+                          className="box-border h-12 w-full max-w-full min-w-0 appearance-none rounded-xl border border-[#F3F2E9]/14 bg-[#111511] pl-10 pr-4 text-base sm:text-sm text-[#F3F2E9] placeholder:text-[#8B918A]/70 focus:border-[#A6FF6B] focus:outline-none"
                         />
                       </div>
                       {errors.name && (
@@ -506,14 +598,14 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                     </div>
 
                     {/* Customer Phone */}
-                    <div>
+                    <div className="min-w-0">
                       <label
                         htmlFor="customer-phone"
                         className="mb-1.5 block text-xs font-medium text-[#F3F2E9]/80"
                       >
                         Phone Number
                       </label>
-                      <div className="relative">
+                      <div className="relative w-full">
                         <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8B918A]" />
                         <input
                           id="customer-phone"
@@ -526,7 +618,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                             setCustomerPhone(e.target.value);
                             setErrors((prev) => ({ ...prev, phone: undefined }));
                           }}
-                          className="w-full min-h-[48px] rounded-xl border border-[#F3F2E9]/14 bg-[#111511] py-3 pl-10 pr-4 text-base sm:text-sm text-[#F3F2E9] placeholder:text-[#8B918A]/70 focus:border-[#A6FF6B] focus:outline-none"
+                          className="box-border h-12 w-full max-w-full min-w-0 appearance-none rounded-xl border border-[#F3F2E9]/14 bg-[#111511] pl-10 pr-4 text-base sm:text-sm text-[#F3F2E9] placeholder:text-[#8B918A]/70 focus:border-[#A6FF6B] focus:outline-none"
                         />
                       </div>
                       {errors.phone && (
@@ -539,13 +631,19 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                     {/* Live Booking Summary */}
                     <div className="mt-4 rounded-2xl border border-[#2B9B62]/25 bg-[#0E1812] p-4 sm:p-5 space-y-2.5">
                       <div className="flex items-center justify-between gap-2 text-xs text-[#8B918A]">
-                        <span>Game</span>
+                        <span className="shrink-0">Game</span>
                         <span className="font-medium text-right text-[#F3F2E9]">
-                          {activeCategory.label} · {unit}
+                          {activeCategory.label}
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-2 text-xs text-[#8B918A]">
-                        <span>Date</span>
+                        <span className="shrink-0">Setup</span>
+                        <span className="font-medium text-right text-[#F3F2E9]">
+                          {activeUnitOption.summaryLabel}
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 text-xs text-[#8B918A]">
+                        <span className="shrink-0">Date</span>
                         <span className="font-medium text-right text-[#F3F2E9]">
                           {selectedDate
                             ? formatDisplayDate(selectedDate)
@@ -564,7 +662,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-2 text-xs text-[#8B918A]">
-                        <span>Duration</span>
+                        <span className="shrink-0">Duration</span>
                         <span className="font-medium text-[#F3F2E9]">
                           {booking.durationHours} Hour
                         </span>
@@ -575,7 +673,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                         </span>
                         <span className="font-mono text-2xl font-bold text-[#A6FF6B]">
                           {activeCategory.currency}
-                          {activeCategory.pricePerHour}
+                          {totalAmount}
                         </span>
                       </div>
                     </div>
@@ -587,7 +685,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                       type="submit"
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#2B9B62] px-5 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.15em] text-[#080A08] shadow-[0_0_28px_rgba(43,155,98,0.34)] transition-colors hover:bg-[#A6FF6B]"
+                      className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#2B9B62] px-5 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.15em] text-[#080A08] shadow-[0_0_24px_rgba(43,155,98,0.3)] transition-colors hover:bg-[#A6FF6B]"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>BOOK VIA WHATSAPP</span>
@@ -610,7 +708,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="mx-auto max-w-2xl py-2 sm:py-4 text-center"
               >
                 <div className="mx-auto mb-4 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-[#A6FF6B]/40 bg-[#176B45]/30 text-[#A6FF6B]">
@@ -686,7 +784,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
-                      className="inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#A6FF6B] px-8 py-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#080A08] shadow-[0_0_32px_rgba(166,255,107,0.3)] transition-colors hover:bg-[#F3F2E9]"
+                      className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#A6FF6B] px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.15em] text-[#080A08] transition-colors hover:bg-[#F3F2E9]"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>CONTINUE TO WHATSAPP</span>
