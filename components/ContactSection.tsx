@@ -88,7 +88,7 @@ export function ContactSection() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-24 -bottom-24 h-72 w-72 rounded-full bg-[#176B45]/30 blur-[110px]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_90%,rgba(23,107,69,0.22),transparent_48%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
@@ -129,7 +129,7 @@ export function ContactSection() {
           {/* Details Card Grid */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Address */}
-            <div className="contact-reveal rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08]/60 p-6 backdrop-blur-md">
+            <div className="contact-reveal rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08]/80 p-6">
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#176B45]/40 text-[#A6FF6B]">
                 <MapPin className="h-5 w-5" />
               </div>
@@ -157,7 +157,7 @@ export function ContactSection() {
             </div>
 
             {/* Phone */}
-            <div className="contact-reveal rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08]/60 p-6 backdrop-blur-md">
+            <div className="contact-reveal rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08]/80 p-6">
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#176B45]/40 text-[#A6FF6B]">
                 <Phone className="h-5 w-5" />
               </div>
@@ -184,7 +184,7 @@ export function ContactSection() {
             </div>
 
             {/* Instagram */}
-            <div className="contact-reveal rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08]/60 p-6 backdrop-blur-md">
+            <div className="contact-reveal rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08]/80 p-6">
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#176B45]/40 text-[#A6FF6B]">
                 <InstagramIcon className="h-5 w-5" />
               </div>
@@ -209,7 +209,7 @@ export function ContactSection() {
             </div>
 
             {/* WhatsApp */}
-            <div className="contact-reveal rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08]/60 p-6 backdrop-blur-md">
+            <div className="contact-reveal rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08]/80 p-6">
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#176B45]/40 text-[#A6FF6B]">
                 <MessageCircle className="h-5 w-5" />
               </div>

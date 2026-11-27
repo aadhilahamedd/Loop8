@@ -46,16 +46,17 @@ export function SnacksDrinksSection() {
 
       gsap.fromTo(
         ".cafe-card-image",
-        { clipPath: "inset(10% 0% 10% 0% round 16px)", scale: 1.06 },
+        { y: 18, opacity: 0 },
         {
-          clipPath: "inset(0% 0% 0% 0% round 16px)",
-          scale: 1,
-          duration: 0.95,
-          stagger: 0.08,
-          ease: "power3.out",
+          y: 0,
+          opacity: 1,
+          duration: 0.6,
+          stagger: 0.06,
+          ease: "power2.out",
+          force3D: true,
           scrollTrigger: {
             trigger: ".cafe-gallery",
-            start: "top 85%",
+            start: "top 88%",
             once: true,
           },
         }
@@ -84,14 +85,10 @@ export function SnacksDrinksSection() {
       ref={sectionRef}
       className="relative w-full overflow-hidden bg-[#0E0D0B] py-16 sm:py-24 lg:py-32"
     >
-      {/* Subtle warm café + emerald atmospheric glow */}
+      {/* Pure radial gradient atmospheric glow (zero CSS blur) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-16 h-96 w-96 rounded-full bg-[#C89B54]/10 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-10 h-80 w-80 rounded-full bg-[#176B45]/16 blur-[120px]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_18%,rgba(200,155,84,0.08),transparent_42%),radial-gradient(circle_at_12%_85%,rgba(23,107,69,0.12),transparent_45%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">

@@ -86,39 +86,31 @@ export function Hero({ ready = true }: HeroProps) {
           0.8
         );
 
-      // Gentle ambient green light drift
-      gsap.to(glowRef.current, {
-        x: 38,
-        y: -22,
-        scale: 1.07,
-        duration: 6.5,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
+      // Desktop-only subtle scroll parallax (mobile stays 100% native 60fps scroll)
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        gsap.to(bgVisualRef.current, {
+          yPercent: 8,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
 
-      // Subtle scroll parallax
-      gsap.to(bgVisualRef.current, {
-        yPercent: 10,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
-      gsap.to(eightBallRef.current, {
-        y: -32,
-        rotation: 20,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
+        gsap.to(eightBallRef.current, {
+          y: -26,
+          rotation: 16,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
       });
     },
     { scope: sectionRef, dependencies: [ready] }
@@ -148,11 +140,11 @@ export function Hero({ ready = true }: HeroProps) {
         <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#080A08] via-transparent to-[#080A08]/60" />
       </div>
 
-      {/* Gentle Animated Emerald Light Reflection */}
+      {/* Pure Radial Gradient Emerald Light Reflection (no CSS blur filter) */}
       <div
         ref={glowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute right-[10%] top-[20%] z-0 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(43,155,98,0.28)_0%,rgba(23,107,69,0.12)_45%,transparent_70%)] blur-[95px]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_78%_30%,rgba(43,155,98,0.22)_0%,rgba(23,107,69,0.08)_36%,transparent_64%)]"
       />
 
       {/* Architectural Diagonal Pool Cue Stick Composition */}

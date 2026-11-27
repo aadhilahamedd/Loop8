@@ -49,38 +49,20 @@ export function ExperienceSection() {
       gsap.utils.toArray<HTMLElement>(".exp-card").forEach((card) => {
         gsap.fromTo(
           card,
-          { y: 44, opacity: 0 },
+          { y: 24, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.85,
-            ease: "power3.out",
+            duration: 0.65,
+            ease: "power2.out",
+            force3D: true,
             scrollTrigger: {
               trigger: card,
-              start: "top 85%",
+              start: "top 88%",
               once: true,
             },
           }
         );
-
-        const mask = card.querySelector(".exp-image-mask");
-        if (mask) {
-          gsap.fromTo(
-            mask,
-            { clipPath: "inset(12% 0% 12% 0% round 16px)", scale: 1.07 },
-            {
-              clipPath: "inset(0% 0% 0% 0% round 16px)",
-              scale: 1,
-              duration: 1.0,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: card,
-                start: "top 82%",
-                once: true,
-              },
-            }
-          );
-        }
       });
     },
     { scope: sectionRef }
@@ -123,7 +105,7 @@ export function ExperienceSection() {
             className="exp-card group relative overflow-hidden rounded-3xl border border-[#2B9B62]/25 bg-[#0D1610] felt-texture p-6 sm:p-10 lg:p-12"
           >
             <div
-              className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#2B9B62]/20 blur-[100px] transition-opacity duration-500 group-hover:opacity-100 opacity-70"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_12%,rgba(43,155,98,0.16),transparent_48%)]"
               aria-hidden="true"
             />
 
@@ -271,11 +253,7 @@ export function ExperienceSection() {
             className="exp-card group relative overflow-hidden rounded-3xl border border-[#F3F2E9]/12 bg-[#111511] p-6 sm:p-10 lg:p-12"
           >
             <div
-              className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#2563EB]/15 blur-[110px]"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#2B9B62]/18 blur-[110px]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_12%,rgba(37,99,235,0.12),transparent_45%),radial-gradient(circle_at_88%_88%,rgba(43,155,98,0.14),transparent_45%)]"
               aria-hidden="true"
             />
 
@@ -301,20 +279,12 @@ export function ExperienceSection() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#080A08]/80 via-transparent to-transparent" />
 
-                  <motion.div
-                    animate={{ y: [0, -7, 0] }}
-                    transition={{
-                      duration: 3.8,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className="absolute top-4 right-4 flex items-center gap-2.5 rounded-2xl border border-[#F3F2E9]/15 bg-[#080A08]/80 px-4 py-2.5 backdrop-blur-md shadow-[0_12px_30px_rgba(0,0,0,0.5)]"
-                  >
+                  <div className="absolute top-4 right-4 flex items-center gap-2.5 rounded-2xl border border-[#F3F2E9]/15 bg-[#080A08]/88 px-3.5 py-2 shadow-lg transition-transform duration-300 group-hover:-translate-y-1">
                     <Gamepad2 className="h-4 w-4 text-[#A6FF6B]" />
                     <span className="font-mono text-[11px] tracking-[0.18em] text-[#F3F2E9]">
                       △ ○ × □
                     </span>
-                  </motion.div>
+                  </div>
 
                   <div className="absolute bottom-4 left-4 rounded-full border border-[#60A5FA]/30 bg-[#080A08]/75 px-3.5 py-1.5 backdrop-blur-md">
                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#93C5FD]">
@@ -411,11 +381,7 @@ export function ExperienceSection() {
             className="exp-card relative overflow-hidden rounded-3xl border border-[#C89B54]/20 bg-gradient-to-br from-[#16120D] via-[#111511] to-[#0A130D] p-6 sm:p-10 lg:p-12"
           >
             <div
-              className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#C89B54]/12 blur-[110px]"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -left-24 -bottom-24 h-72 w-72 rounded-full bg-[#176B45]/18 blur-[110px]"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_12%,rgba(200,155,84,0.1),transparent_45%),radial-gradient(circle_at_12%_88%,rgba(23,107,69,0.14),transparent_45%)]"
               aria-hidden="true"
             />
 

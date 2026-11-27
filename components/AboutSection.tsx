@@ -41,15 +41,16 @@ export function AboutSection() {
 
       gsap.fromTo(
         ".about-image-mask",
-        { clipPath: "inset(0% 0% 14% 0% round 24px)", scale: 1.07 },
+        { y: 20, opacity: 0 },
         {
-          clipPath: "inset(0% 0% 0% 0% round 24px)",
-          scale: 1,
-          duration: 1.15,
-          ease: "power3.out",
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: "power2.out",
+          force3D: true,
           scrollTrigger: {
             trigger: ".about-image-mask",
-            start: "top 82%",
+            start: "top 86%",
             once: true,
           },
         }

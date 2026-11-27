@@ -43,15 +43,16 @@ export function WorkspaceSection() {
 
       gsap.fromTo(
         ".ws-image-frame",
-        { clipPath: "inset(10% 0% 10% 0% round 20px)", scale: 1.06 },
+        { y: 20, opacity: 0 },
         {
-          clipPath: "inset(0% 0% 0% 0% round 20px)",
-          scale: 1,
-          duration: 1.1,
-          ease: "power3.out",
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: "power2.out",
+          force3D: true,
           scrollTrigger: {
             trigger: ".ws-image-frame",
-            start: "top 82%",
+            start: "top 86%",
             once: true,
           },
         }
@@ -126,24 +127,16 @@ export function WorkspaceSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#080A08]/65 via-transparent to-transparent" />
               </div>
 
-              {/* Minimal Animated Laptop / Cursor Visual Widget */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.6 }}
-                className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:left-6 flex items-center gap-3.5 rounded-2xl border border-[#2B9B62]/30 bg-[#080A08]/92 px-5 py-3.5 backdrop-blur-xl shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
-              >
+              {/* Minimal Laptop / Cursor Visual Widget */}
+              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:left-6 flex items-center gap-3.5 rounded-2xl border border-[#2B9B62]/30 bg-[#080A08]/95 px-5 py-3.5 shadow-[0_16px_32px_rgba(0,0,0,0.55)]">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#176B45]/30 text-[#A6FF6B]">
                   <Laptop className="h-4 w-4" />
                 </div>
                 <div className="font-mono text-xs">
                   <div className="flex items-center gap-1.5 text-[#F3F2E9]">
                     <span>focus_mode</span>
-                    <motion.span
-                      animate={{ opacity: [1, 0, 1] }}
-                      transition={{ duration: 1.1, repeat: Infinity, ease: "linear" }}
-                      className="inline-block h-3.5 w-[2px] bg-[#A6FF6B]"
+                    <span
+                      className="inline-block h-3.5 w-[2px] animate-pulse bg-[#A6FF6B]"
                       aria-hidden="true"
                     />
                   </div>
@@ -151,7 +144,7 @@ export function WorkspaceSection() {
                     WORK · STUDY · UNWIND
                   </span>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>

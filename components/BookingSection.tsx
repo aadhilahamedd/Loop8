@@ -206,10 +206,10 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
         standalone ? "py-10 sm:py-16 lg:py-24" : "py-16 sm:py-24 lg:py-32"
       }`}
     >
-      {/* Ambient emerald glow */}
+      {/* Pure radial gradient ambient glow (zero CSS blur) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-[360px] w-[620px] -translate-x-1/2 rounded-full bg-[#176B45]/22 blur-[120px]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_35%_at_50%_0%,rgba(23,107,69,0.22),transparent_65%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
@@ -271,7 +271,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
         </div>
 
         {/* Main Booking Card */}
-        <div className="booking-reveal mx-auto rounded-2xl sm:rounded-3xl border border-[#2B9B62]/30 bg-[#0B110D]/95 p-4 sm:p-8 lg:p-12 shadow-[0_32px_90px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+        <div className="booking-reveal mx-auto rounded-2xl sm:rounded-3xl border border-[#2B9B62]/30 bg-[#0B110D] p-4 sm:p-8 lg:p-12 shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
           <AnimatePresence mode="wait">
             {!submittedRequest ? (
               <motion.form

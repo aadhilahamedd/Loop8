@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "LOOP 8 — Premium Pool & Play Club",
   description:
-    "Pool, PS5 console gaming, table games, and a calm space to work. Play beyond the ordinary at LOOP 8.",
+    "Pool, PS5 console gaming, table games, and a calm space to work. Your game. Your loop.",
   keywords: [
     "LOOP 8",
     "8-ball pool club",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "LOOP 8 — Premium Pool & Play Club",
     description:
-      "Pool, console gaming, table games and a space to work. Everything you need for a perfect break.",
+      "Pool, PS5, table games and good company. Find your next favourite way to play.",
     type: "website",
   },
 };
@@ -46,7 +46,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full bg-[#080A08] text-[#F3F2E9] font-sans selection:bg-[#A6FF6B]/25 selection:text-[#F3F2E9] relative">
-        <div className="grain-overlay fixed inset-0 z-40" aria-hidden="true" />
         {children}
       </body>
     </html>

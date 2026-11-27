@@ -75,21 +75,22 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
     return () => window.clearInterval(timer);
   }, [isPaused, prefersReduced, paginate, total]);
 
-  // GSAP subtle scroll reveal for the slider frame
+  // GSAP lightweight GPU-only scroll reveal
   useGSAP(
     () => {
       if (!wrapperRef.current || prefersReduced) return;
       gsap.fromTo(
         ".tg-slider-frame",
-        { clipPath: "inset(8% 0% 8% 0% round 20px)", opacity: 0.4 },
+        { y: 20, opacity: 0 },
         {
-          clipPath: "inset(0% 0% 0% 0% round 20px)",
+          y: 0,
           opacity: 1,
-          duration: 1.0,
-          ease: "power3.out",
+          duration: 0.65,
+          ease: "power2.out",
+          force3D: true,
           scrollTrigger: {
             trigger: wrapperRef.current,
-            start: "top 84%",
+            start: "top 88%",
             once: true,
           },
         }

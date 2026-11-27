@@ -13,7 +13,8 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 36);
+      const next = window.scrollY > 36;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -37,9 +38,9 @@ export function Navbar() {
         initial={{ y: -18, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
           scrolled
-            ? "border-b border-[#F3F2E9]/10 bg-[#080A08]/88 backdrop-blur-xl py-3"
+            ? "border-b border-[#F3F2E9]/10 bg-[#080A08]/92 sm:backdrop-blur-md py-3"
             : "border-b border-transparent bg-transparent py-4 sm:py-5"
         }`}
       >
@@ -113,11 +114,11 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }}
-            animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
-            exit={{ opacity: 0, clipPath: "inset(0% 0% 100% 0%)" }}
-            transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#080A08]/98 px-5 pt-24 pb-8 backdrop-blur-2xl xl:hidden felt-texture"
+            initial={{ opacity: 0, y: -16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#080A08]/98 px-5 pt-24 pb-8 xl:hidden felt-texture"
           >
             <nav className="flex flex-col gap-2.5" aria-label="Mobile navigation">
               {SITE_CONFIG.navLinks.map((link, index) => (
