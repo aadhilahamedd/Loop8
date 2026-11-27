@@ -122,7 +122,7 @@ export function Hero({ ready = true }: HeroProps) {
       ref={sectionRef}
       className="relative flex min-h-[100svh] w-full items-end sm:items-center overflow-hidden bg-[#080A08] pt-28 pb-24 sm:pt-24 sm:pb-16"
     >
-      {/* Background Cinematic Pool Table Photography */}
+      {/* Background Cinematic Pool Table Photography — Rich & Dominant on Every Screen */}
       <div
         ref={bgVisualRef}
         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
@@ -133,18 +133,18 @@ export function Hero({ ready = true }: HeroProps) {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[66%_center] sm:object-center opacity-80"
+          className="object-cover object-[62%_38%] sm:object-center opacity-95 brightness-[0.88] contrast-[1.08] saturate-[1.15]"
         />
-        {/* Balanced dark gradient: lets the emerald table shine on top on mobile & right on desktop */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080A08] via-[#080A08]/65 to-[#080A08]/35 sm:bg-gradient-to-r sm:from-[#080A08]/95 sm:via-[#080A08]/65 sm:to-[#080A08]/20" />
-        <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#080A08] via-transparent to-[#080A08]/60" />
+        {/* Clean directional vignette: keeps emerald pool table vivid while text stays razor-sharp */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080A08] via-[#080A08]/45 to-[#080A08]/25 sm:bg-gradient-to-r sm:from-[#080A08]/92 sm:via-[#080A08]/48 sm:to-transparent" />
+        <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#080A08]/90 via-transparent to-[#080A08]/45" />
       </div>
 
       {/* Pure Radial Gradient Emerald Light Reflection (no CSS blur filter) */}
       <div
         ref={glowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_78%_30%,rgba(43,155,98,0.22)_0%,rgba(23,107,69,0.08)_36%,transparent_64%)]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_72%_28%,rgba(43,155,98,0.28)_0%,rgba(23,107,69,0.1)_38%,transparent_66%)]"
       />
 
       {/* Architectural Diagonal Pool Cue Stick Composition */}
@@ -182,7 +182,7 @@ export function Hero({ ready = true }: HeroProps) {
       {/* Minimal Editorial Content */}
       <div className="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-8">
         <div className="max-w-lg sm:max-w-xl">
-          <h1 className="text-[2.2rem] sm:text-5xl lg:text-[4.35rem] font-bold uppercase leading-[0.98] tracking-[-0.035em] text-[#F3F2E9]">
+          <h1 className="text-[2.75rem] sm:text-5xl lg:text-[4.5rem] font-bold uppercase leading-[0.96] tracking-[-0.035em] text-[#F3F2E9] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
             <span className="block overflow-hidden">
               <span ref={line1Ref} className="block will-change-transform">
                 YOUR GAME.
@@ -200,7 +200,7 @@ export function Hero({ ready = true }: HeroProps) {
 
           <p
             ref={copyRef}
-            className="mt-3.5 sm:mt-5 max-w-sm sm:max-w-md text-[13.5px] sm:text-base leading-relaxed text-[#F3F2E9]/76"
+            className="mt-4 sm:mt-5 max-w-md text-[15.5px] sm:text-lg leading-[1.6] text-[#F3F2E9]/88"
           >
             Pool, PS5, table games and good company. Find your next favourite
             way to play.
@@ -208,15 +208,15 @@ export function Hero({ ready = true }: HeroProps) {
 
           <div
             ref={ctaRef}
-            className="mt-6 sm:mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3.5"
+            className="mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-3.5"
           >
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Link
                 href="/booking"
-                className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#2B9B62] px-5 py-2.5 sm:px-7 sm:py-3.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#080A08] shadow-[0_0_28px_rgba(43,155,98,0.34)] transition-colors hover:bg-[#A6FF6B]"
+                className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#2B9B62] px-5.5 py-3 sm:px-7 sm:py-3.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.13em] text-[#080A08] shadow-[0_0_28px_rgba(43,155,98,0.4)] transition-colors hover:bg-[#A6FF6B]"
               >
                 <span>BOOK YOUR GAME</span>
-                <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </motion.div>
 
@@ -224,7 +224,7 @@ export function Hero({ ready = true }: HeroProps) {
               href="#experiences"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#F3F2E9]/22 bg-[#080A08]/60 px-5 py-2.5 sm:px-7 sm:py-3.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[#F3F2E9] backdrop-blur-md transition-colors hover:border-[#2B9B62] hover:bg-[#176B45]/25"
+              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#F3F2E9]/28 bg-[#080A08]/65 px-5.5 py-3 sm:px-7 sm:py-3.5 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.13em] text-[#F3F2E9] transition-colors hover:border-[#2B9B62] hover:bg-[#176B45]/30"
             >
               <span>EXPLORE CLUB</span>
             </motion.a>

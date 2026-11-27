@@ -268,17 +268,17 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
         {/* Header */}
         <div className="mb-8 sm:mb-14 flex flex-col justify-between gap-4 sm:gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="booking-reveal mb-2.5 sm:mb-4 font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#A6FF6B]">
+            <p className="booking-reveal mb-2.5 sm:mb-4 font-mono text-xs uppercase tracking-[0.22em] text-[#A6FF6B]">
               RESERVE YOUR SESSION
             </p>
             {standalone ? (
-              <h1 className="booking-reveal text-3xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[0.96] tracking-[-0.035em] text-[#F3F2E9]">
+              <h1 className="booking-reveal text-[2.25rem] sm:text-5xl lg:text-6xl font-bold uppercase leading-[0.96] tracking-[-0.035em] text-[#F3F2E9]">
                 BOOK YOUR
                 <br />
                 NEXT HOUR.
               </h1>
             ) : (
-              <h2 className="booking-reveal text-3xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[0.96] tracking-[-0.035em] text-[#F3F2E9]">
+              <h2 className="booking-reveal text-[2.25rem] sm:text-5xl lg:text-6xl font-bold uppercase leading-[0.96] tracking-[-0.035em] text-[#F3F2E9]">
                 BOOK YOUR
                 <br />
                 NEXT HOUR.
@@ -287,11 +287,11 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
           </div>
 
           <div className="booking-reveal max-w-md space-y-2">
-            <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-[#F3F2E9]/76">
+            <p className="text-[15px] sm:text-base lg:text-lg leading-relaxed text-[#F3F2E9]/82">
               Reserve an 8-Ball Pool table or a PS5 console — single or both
               together — for a full 1-hour session.
             </p>
-            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#8B918A]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8B918A]">
               HOURS ({booking.timezoneLabel}):{" "}
               {formatHour12(booking.openingHour)} –{" "}
               {formatHour12(booking.closingHour)}
@@ -300,7 +300,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
             {!standalone && (
               <Link
                 href="/booking"
-                className="inline-flex items-center gap-1.5 pt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[#A6FF6B] hover:underline"
+                className="inline-flex items-center gap-1.5 pt-1 font-mono text-xs uppercase tracking-[0.15em] text-[#A6FF6B] hover:underline"
               >
                 <span>Open Full Booking Page</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -327,7 +327,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                 <div className="lg:col-span-7 min-w-0 space-y-6 sm:space-y-8">
                   {/* 1. Select Game Category */}
                   <div>
-                    <label className="mb-2.5 sm:mb-3 block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A6FF6B]">
+                    <label className="mb-2.5 sm:mb-3 block font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#A6FF6B]">
                       01 · SELECT GAME
                     </label>
                     <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
@@ -347,10 +347,10 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                             }`}
                           >
                             <div className="min-w-0">
-                              <span className="block text-sm sm:text-lg font-semibold text-[#F3F2E9]">
+                              <span className="block text-[15px] sm:text-lg font-semibold text-[#F3F2E9]">
                                 {cat.label}
                               </span>
-                              <span className="mt-1 block font-mono text-xs text-[#A6FF6B]">
+                              <span className="mt-1 block font-mono text-[13px] text-[#A6FF6B]">
                                 {cat.currency}
                                 {cat.pricePerHour} / hr
                               </span>
@@ -378,7 +378,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
 
                   {/* 2. Select Table or Console (Single or Both Together!) */}
                   <div>
-                    <label className="mb-2.5 sm:mb-3 block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A6FF6B]">
+                    <label className="mb-2.5 sm:mb-3 block font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#A6FF6B]">
                       02 · {activeCategory.unitLabel.toUpperCase()}
                     </label>
                     <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
@@ -391,7 +391,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                             type="button"
                             whileTap={{ scale: 0.98 }}
                             onClick={() => setSelectedUnitId(opt.id)}
-                            className={`flex min-h-[48px] items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-left text-xs sm:text-sm font-semibold transition-all ${
+                            className={`flex min-h-[50px] items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-left text-[13.5px] sm:text-sm font-semibold transition-all ${
                               isBoth ? "col-span-2" : ""
                             } ${
                               active
@@ -401,7 +401,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                           >
                             <span>{opt.label}</span>
                             <span
-                              className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] ${
+                              className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[11px] ${
                                 active
                                   ? "bg-[#080A08]/20 text-[#080A08]"
                                   : "bg-[#176B45]/30 text-[#A6FF6B]"
@@ -420,7 +420,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                   <div className="min-w-0">
                     <label
                       htmlFor="booking-date"
-                      className="mb-2.5 sm:mb-3 block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A6FF6B]"
+                      className="mb-2.5 sm:mb-3 block font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#A6FF6B]"
                     >
                       03 · SELECT DATE
                     </label>
@@ -491,10 +491,10 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                   {/* 4. Hourly Time Slot Selector */}
                   <div>
                     <div className="mb-2.5 sm:mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                      <label className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A6FF6B]">
+                      <label className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#A6FF6B]">
                         04 · SELECT START TIME (1 HOUR)
                       </label>
-                      <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.14em] text-[#8B918A]">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8B918A]">
                         PENDING SHOP CONFIRMATION
                       </span>
                     </div>
@@ -516,17 +516,17 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                                   slot: undefined,
                                 }));
                               }}
-                              className={`flex min-h-[54px] flex-col items-center justify-center rounded-xl border px-2 py-2.5 text-center transition-all ${
+                              className={`flex min-h-[56px] flex-col items-center justify-center rounded-xl border px-2 py-2.5 text-center transition-all ${
                                 selected
                                   ? "border-[#A6FF6B] bg-[#176B45] text-[#F3F2E9]"
-                                  : "border-[#F3F2E9]/12 bg-[#080A08]/80 text-[#F3F2E9]/85 hover:border-[#2B9B62]/60"
+                                  : "border-[#F3F2E9]/12 bg-[#080A08]/80 text-[#F3F2E9]/88 hover:border-[#2B9B62]/60"
                               }`}
                             >
-                              <span className="font-mono text-xs font-semibold">
+                              <span className="font-mono text-[13px] font-semibold">
                                 {slot.startLabel}
                               </span>
                               <span
-                                className={`mt-0.5 font-mono text-[10px] ${
+                                className={`mt-0.5 font-mono text-[11px] ${
                                   selected
                                     ? "text-[#A6FF6B]"
                                     : "text-[#8B918A]"
@@ -563,7 +563,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                 {/* Right Column: Customer Info, Summary & Submit */}
                 <div className="lg:col-span-5 min-w-0 flex flex-col justify-between rounded-2xl border border-[#F3F2E9]/10 bg-[#080A08]/85 p-4 sm:p-7">
                   <div className="space-y-4 sm:space-y-5">
-                    <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#A6FF6B]">
+                    <p className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#A6FF6B]">
                       05 · YOUR DETAILS
                     </p>
 
@@ -571,7 +571,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                     <div className="min-w-0">
                       <label
                         htmlFor="customer-name"
-                        className="mb-1.5 block text-xs font-medium text-[#F3F2E9]/80"
+                        className="mb-1.5 block text-[13px] font-medium text-[#F3F2E9]/85"
                       >
                         Full Name
                       </label>
@@ -601,7 +601,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                     <div className="min-w-0">
                       <label
                         htmlFor="customer-phone"
-                        className="mb-1.5 block text-xs font-medium text-[#F3F2E9]/80"
+                        className="mb-1.5 block text-[13px] font-medium text-[#F3F2E9]/85"
                       >
                         Phone Number
                       </label>
@@ -630,19 +630,19 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
 
                     {/* Live Booking Summary */}
                     <div className="mt-4 rounded-2xl border border-[#2B9B62]/25 bg-[#0E1812] p-4 sm:p-5 space-y-2.5">
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#8B918A]">
+                      <div className="flex items-center justify-between gap-2 text-[13px] text-[#8B918A]">
                         <span className="shrink-0">Game</span>
                         <span className="font-medium text-right text-[#F3F2E9]">
                           {activeCategory.label}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#8B918A]">
+                      <div className="flex items-center justify-between gap-2 text-[13px] text-[#8B918A]">
                         <span className="shrink-0">Setup</span>
                         <span className="font-medium text-right text-[#F3F2E9]">
                           {activeUnitOption.summaryLabel}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#8B918A]">
+                      <div className="flex items-center justify-between gap-2 text-[13px] text-[#8B918A]">
                         <span className="shrink-0">Date</span>
                         <span className="font-medium text-right text-[#F3F2E9]">
                           {selectedDate
@@ -650,7 +650,7 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                             : "Select date"}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#8B918A]">
+                      <div className="flex items-center justify-between gap-2 text-[13px] text-[#8B918A]">
                         <span className="inline-flex items-center gap-1.5 shrink-0">
                           <Clock className="h-3.5 w-3.5 text-[#2B9B62]" />
                           Time Slot
@@ -661,14 +661,14 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                             : "Select a slot"}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#8B918A]">
+                      <div className="flex items-center justify-between gap-2 text-[13px] text-[#8B918A]">
                         <span className="shrink-0">Duration</span>
                         <span className="font-medium text-[#F3F2E9]">
                           {booking.durationHours} Hour
                         </span>
                       </div>
                       <div className="flex items-baseline justify-between border-t border-[#F3F2E9]/10 pt-3">
-                        <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#F3F2E9]/80">
+                        <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#F3F2E9]/85">
                           TOTAL AMOUNT
                         </span>
                         <span className="font-mono text-2xl font-bold text-[#A6FF6B]">
@@ -685,14 +685,14 @@ export function BookingSection({ standalone = false }: BookingSectionProps) {
                       type="submit"
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#2B9B62] px-5 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.15em] text-[#080A08] shadow-[0_0_24px_rgba(43,155,98,0.3)] transition-colors hover:bg-[#A6FF6B]"
+                      className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#2B9B62] px-5 py-3 text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#080A08] shadow-[0_0_24px_rgba(43,155,98,0.3)] transition-colors hover:bg-[#A6FF6B]"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>BOOK VIA WHATSAPP</span>
                       <ArrowUpRight className="h-4 w-4" />
                     </motion.button>
 
-                    <p className="text-center text-[11px] sm:text-xs leading-relaxed text-[#8B918A]">
+                    <p className="text-center text-xs leading-relaxed text-[#8B918A]">
                       Your booking request will be sent to LOOP 8. Our team will
                       confirm your selected slot through WhatsApp.
                     </p>
