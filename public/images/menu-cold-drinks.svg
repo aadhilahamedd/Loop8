@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <radialGradient id="cbg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#17241C"/>
+      <stop offset="55%" stop-color="#0D120E"/>
+      <stop offset="100%" stop-color="#080A08"/>
+    </radialGradient>
+    <linearGradient id="drink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D1B12"/>
+      <stop offset="45%" stop-color="#140C08"/>
+      <stop offset="100%" stop-color="#070504"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F3F2E9" stop-opacity="0.32"/>
+      <stop offset="22%" stop-color="#F3F2E9" stop-opacity="0.06"/>
+      <stop offset="78%" stop-color="#A6FF6B" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#F3F2E9" stop-opacity="0.28"/>
+    </linearGradient>
+    <filter id="cshadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="28" stdDeviation="26" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#cbg)"/>
+  <!-- Subtle emerald café backlight -->
+  <circle cx="600" cy="400" r="280" fill="#2B9B62" fill-opacity="0.14"/>
+  <!-- Dark slate tabletop horizon -->
+  <rect x="0" y="690" width="1200" height="210" fill="#090B09"/>
+  <line x1="0" y1="690" x2="1200" y2="690" stroke="#F3F2E9" stroke-opacity="0.09" stroke-width="2"/>
+  <!-- Tall Chilled Highball Glass -->
+  <g transform="translate(600 450)" filter="url(#cshadow)">
+    <!-- Glass outer silhouette -->
+    <path d="M-128 -255 L128 -255 L104 245 C102 262 88 272 70 272 L-70 272 C-88 272 -102 262 -104 245 Z" fill="#0B0E0C" stroke="#F3F2E9" stroke-opacity="0.38" stroke-width="3"/>
+    <!-- Chilled Dark Sparkling Liquid -->
+    <path d="M-116 -170 L116 -170 L95 232 C94 245 84 252 70 252 L-70 252 C-84 252 -94 245 -95 232 Z" fill="url(#drink)"/>
+    <!-- Crisp Ice Cubes -->
+    <rect x="-74" y="-142" width="68" height="68" rx="14" transform="rotate(-12 -40 -108)" fill="#F3F2E9" fill-opacity="0.16" stroke="#F3F2E9" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="6" y="-128" width="72" height="72" rx="14" transform="rotate(14 42 -92)" fill="#F3F2E9" fill-opacity="0.14" stroke="#A6FF6B" stroke-opacity="0.42" stroke-width="2"/>
+    <rect x="-56" y="-38" width="74" height="74" rx="14" transform="rotate(8 -19 -1)" fill="#F3F2E9" fill-opacity="0.12" stroke="#F3F2E9" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="-2" y="54" width="68" height="68" rx="14" transform="rotate(-16 32 88)" fill="#F3F2E9" fill-opacity="0.1" stroke="#F3F2E9" stroke-opacity="0.3" stroke-width="2"/>
+    <!-- Delicate sparkling bubbles -->
+    <circle cx="-48" cy="145" r="4" fill="#F3F2E9" fill-opacity="0.5"/>
+    <circle cx="-22" cy="95" r="3" fill="#A6FF6B" fill-opacity="0.6"/>
+    <circle cx="44" cy="160" r="4.5" fill="#F3F2E9" fill-opacity="0.45"/>
+    <circle cx="18" cy="18" r="3" fill="#F3F2E9" fill-opacity="0.55"/>
+    <circle cx="-62" cy="40" r="2.5" fill="#A6FF6B" fill-opacity="0.5"/>
+    <!-- Glass specular highlight -->
+    <path d="M-128 -255 L128 -255 L104 245 C102 262 88 272 70 272 L-70 272 C-88 272 -102 262 -104 245 Z" fill="url(#glass)"/>
+    <ellipse cx="0" cy="-255" rx="128" ry="16" fill="none" stroke="#F3F2E9" stroke-opacity="0.45" stroke-width="2.5"/>
+  </g>
+</svg>
