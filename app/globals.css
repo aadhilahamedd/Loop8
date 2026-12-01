@@ -1,32 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #080a08;
-  --bg-charcoal: #111511;
-  --felt-green: #176b45;
-  --felt-bright: #2b9b62;
-  --accent-neon: #a6ff6b;
-  --text-warm: #f3f2e9;
-  --text-muted: #8b918a;
-  --border-subtle: rgba(243, 242, 233, 0.09);
-  --border-green: rgba(43, 155, 98, 0.28);
+  --bg-cream: #f6f2eb;
+  --bg-linen: #efe9df;
+  --bg-coffee: #23150f;
+  --bg-espresso: #2e1c14;
+  --coffee-mid: #6b442e;
+  --crema: #c89d70;
+  --crema-light: #d9b48a;
+  --text-coffee: #23150f;
+  --text-taupe: #746257;
+  --text-ivory: #f6f2eb;
+  --border-coffee: rgba(35, 21, 15, 0.12);
 }
 
 @theme inline {
-  --color-obsidian: var(--bg-obsidian);
-  --color-charcoal: var(--bg-charcoal);
-  --color-felt: var(--felt-green);
-  --color-felt-bright: var(--felt-bright);
-  --color-neon: var(--accent-neon);
-  --color-warm: var(--text-warm);
-  --color-muted: var(--text-muted);
+  --color-cream: var(--bg-cream);
+  --color-linen: var(--bg-linen);
+  --color-coffee: var(--bg-coffee);
+  --color-espresso: var(--bg-espresso);
+  --color-roast: var(--coffee-mid);
+  --color-crema: var(--crema);
+  --color-ivory: var(--text-ivory);
+  --color-taupe: var(--text-taupe);
   --font-sans: var(--font-geist-sans), "Geist", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), "Geist Mono", monospace;
 }
 
 html {
-  background-color: var(--bg-obsidian);
-  color: var(--text-warm);
+  background-color: var(--bg-cream);
+  color: var(--text-coffee);
 }
 
 @media (min-width: 768px) {
@@ -36,84 +39,84 @@ html {
 }
 
 body {
-  background-color: var(--bg-obsidian);
-  color: var(--text-warm);
+  background-color: var(--bg-cream);
+  color: var(--text-coffee);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
 }
 
 ::selection {
-  background: rgba(166, 255, 107, 0.25);
-  color: #f3f2e9;
+  background: rgba(200, 157, 112, 0.35);
+  color: #23150f;
 }
 
-/* Lightweight pure-gradient baize / felt atmosphere (zero expensive SVG filters) */
-.felt-texture {
+/* Warm dark coffee radial atmosphere */
+.coffee-atmosphere {
   background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(43, 155, 98, 0.18), transparent 60%),
-    radial-gradient(ellipse at 18% 85%, rgba(23, 107, 69, 0.16), transparent 55%);
+    radial-gradient(ellipse at 50% 0%, rgba(200, 157, 112, 0.14), transparent 58%),
+    radial-gradient(ellipse at 18% 85%, rgba(107, 68, 46, 0.22), transparent 55%);
 }
 
-/* 3D Billiard Cue Ball shading */
+/* 3D Billiard Cue Ball shading (warm ivory) */
 .cue-ball-sphere {
   background: radial-gradient(
     circle at 32% 28%,
     #ffffff 0%,
-    #f6f4ec 32%,
-    #d6d3c5 68%,
-    #8d8b80 92%,
-    #4c4b44 100%
+    #f6f2eb 36%,
+    #dfd6c7 72%,
+    #a59684 94%,
+    #6e5e50 100%
   );
   box-shadow:
-    inset -6px -8px 14px rgba(8, 10, 8, 0.45),
+    inset -6px -8px 14px rgba(35, 21, 15, 0.38),
     inset 4px 4px 10px rgba(255, 255, 255, 0.85),
-    0 14px 28px rgba(0, 0, 0, 0.68);
+    0 14px 28px rgba(18, 10, 6, 0.55);
 }
 
-/* 3D Glossy Black 8-Ball shading */
+/* 3D Glossy Espresso-Black 8-Ball shading */
 .eight-ball-sphere {
   background: radial-gradient(
     circle at 30% 26%,
-    #424943 0%,
-    #1b201c 22%,
-    #0a0c0a 56%,
-    #020302 88%,
-    #000000 100%
+    #4c362c 0%,
+    #281811 24%,
+    #160d09 58%,
+    #0b0604 88%,
+    #050302 100%
   );
   box-shadow:
     inset -8px -10px 18px rgba(0, 0, 0, 0.9),
-    inset 4px 4px 12px rgba(255, 255, 255, 0.18),
-    0 18px 36px rgba(0, 0, 0, 0.78),
-    0 0 28px rgba(23, 107, 69, 0.3);
+    inset 4px 4px 12px rgba(246, 242, 235, 0.18),
+    0 18px 36px rgba(18, 10, 6, 0.72),
+    0 0 28px rgba(200, 157, 112, 0.24);
 }
 
 /* Specular gloss highlight for billiard balls */
 .ball-gloss {
   background: radial-gradient(
     ellipse at 32% 25%,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.16) 38%,
+    rgba(255, 252, 246, 0.72) 0%,
+    rgba(255, 252, 246, 0.16) 38%,
     transparent 65%
   );
 }
 
-/* Custom sleek scrollbar */
+/* Custom sleek coffee scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080a08;
+  background: #efe9df;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1d261f;
+  background: #b5a394;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2b9b62;
+  background: #6b442e;
 }
 
 @media (prefers-reduced-motion: reduce) {

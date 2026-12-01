@@ -35,17 +35,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080A08",
-  colorScheme: "dark",
+  themeColor: "#23150F",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#080A08] text-[#F3F2E9] font-sans selection:bg-[#A6FF6B]/25 selection:text-[#F3F2E9] relative">
+      <body className="min-h-full bg-[#F6F2EB] text-[#23150F] font-sans selection:bg-[#C89D70]/35 selection:text-[#23150F] relative">
         {children}
       </body>
     </html>

@@ -21,7 +21,7 @@ interface TableGamesSliderProps {
   slides: TableGameSlide[];
 }
 
-const AUTOPLAY_MS = 4500;
+const AUTOPLAY_MS = 3000;
 
 function subscribeReducedMotion(callback: () => void) {
   if (typeof window === "undefined") return () => {};
@@ -66,7 +66,6 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
     setCurrent(index);
   };
 
-  // Autoplay every 4.5s, paused on hover/interaction or reduced motion
   useEffect(() => {
     if (isPaused || prefersReduced || total <= 1) return;
     const timer = window.setInterval(() => {
@@ -75,7 +74,6 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
     return () => window.clearInterval(timer);
   }, [isPaused, prefersReduced, paginate, total]);
 
-  // GSAP lightweight GPU-only scroll reveal
   useGSAP(
     () => {
       if (!wrapperRef.current || prefersReduced) return;
@@ -119,15 +117,13 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
       ref={wrapperRef}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      onTouchStart={() => setIsPaused(true)}
       className="relative"
       aria-roledescription="carousel"
       aria-label="Table games gallery"
     >
-      {/* Desktop: Featured Editorial Image + Adjacent Preview Cards */}
       <div className="tg-slider-frame grid items-center gap-5 lg:grid-cols-12">
         {/* Main Featured Slide */}
-        <div className="lg:col-span-8 relative overflow-hidden rounded-2xl border border-[#C89B54]/25 bg-[#080A08]">
+        <div className="lg:col-span-8 relative overflow-hidden rounded-2xl border border-[#C89D70]/28 bg-[#1A0F0A]">
           <div className="relative aspect-[4/4] sm:aspect-[4/3] w-full overflow-hidden">
             <AnimatePresence initial={false} custom={direction} mode="popLayout">
               <motion.div
@@ -137,9 +133,9 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
                   prefersReduced
                     ? { opacity: 0 }
                     : {
-                        x: direction > 0 ? 56 : -56,
+                        x: direction > 0 ? 52 : -52,
                         opacity: 0,
-                        scale: 1.06,
+                        scale: 1.05,
                       }
                 }
                 animate={{ x: 0, opacity: 1, scale: 1 }}
@@ -147,12 +143,12 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
                   prefersReduced
                     ? { opacity: 0 }
                     : {
-                        x: direction > 0 ? -42 : 42,
+                        x: direction > 0 ? -40 : 40,
                         opacity: 0,
                         scale: 0.97,
                       }
                 }
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.18}
@@ -164,26 +160,25 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
                   alt={activeSlide.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 66vw"
-                  className="object-cover select-none pointer-events-none"
+                  className="object-cover sepia-[0.15] select-none pointer-events-none"
                   priority={current === 0}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080A08]/92 via-[#080A08]/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1A0F0A]/92 via-[#1A0F0A]/28 to-transparent" />
 
-                {/* Editorial Caption Overlay */}
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#A6FF6B]">
+                    <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#D9B48A]">
                       {activeSlide.index}
                     </span>
-                    <span className="h-px w-6 bg-[#C89B54]/60" />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#F3F2E9]/75">
+                    <span className="h-px w-6 bg-[#C89D70]/60" />
+                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#F6F2EB]/78">
                       {activeSlide.category}
                     </span>
                   </div>
-                  <h4 className="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-[#F3F2E9]">
+                  <h4 className="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-[#F6F2EB]">
                     {activeSlide.name}
                   </h4>
-                  <p className="mt-2 max-w-lg text-sm sm:text-base text-[#F3F2E9]/78">
+                  <p className="mt-2 max-w-lg text-[14.5px] sm:text-base text-[#F6F2EB]/82">
                     {activeSlide.description}
                   </p>
                 </div>
@@ -204,7 +199,7 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
               onClick={() => goTo(idx)}
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.98 }}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08] text-left transition-colors hover:border-[#2B9B62]/55"
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#F6F2EB]/14 bg-[#1A0F0A] text-left transition-colors hover:border-[#D9B48A]/60"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
@@ -212,14 +207,14 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
                   alt={slide.alt}
                   fill
                   sizes="30vw"
-                  className="object-cover opacity-75 transition-all duration-500 group-hover:scale-105 group-hover:opacity-95"
+                  className="object-cover sepia-[0.15] opacity-75 transition-all duration-500 group-hover:scale-105 group-hover:opacity-95"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080A08]/90 via-[#080A08]/35 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1A0F0A]/90 via-[#1A0F0A]/35 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-4">
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#A6FF6B]">
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#D9B48A]">
                     {label} · {slide.index}
                   </span>
-                  <span className="mt-1 block text-lg font-semibold text-[#F3F2E9]">
+                  <span className="mt-1 block text-lg font-semibold text-[#F6F2EB]">
                     {slide.name}
                   </span>
                 </div>
@@ -231,7 +226,6 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
 
       {/* Controls & Pagination Bar */}
       <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        {/* Pagination Indicators + Game Quick Select */}
         <div className="flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto pb-1 sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {slides.map((slide, idx) => {
             const active = idx === current;
@@ -244,13 +238,13 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
                 aria-current={active ? "true" : undefined}
                 className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 sm:py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-all ${
                   active
-                    ? "bg-[#176B45] text-[#F3F2E9] ring-1 ring-[#A6FF6B]/45"
-                    : "border border-[#F3F2E9]/12 bg-[#080A08]/70 text-[#8B918A] hover:border-[#2B9B62]/50 hover:text-[#F3F2E9]"
+                    ? "bg-[#F6F2EB] text-[#23150F] font-semibold"
+                    : "border border-[#F6F2EB]/16 bg-[#1A0F0A]/70 text-[#B8A89B] hover:border-[#D9B48A]/55 hover:text-[#F6F2EB]"
                 }`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    active ? "bg-[#A6FF6B]" : "bg-[#8B918A]/50"
+                    active ? "bg-[#6B442E]" : "bg-[#B8A89B]/55"
                   }`}
                 />
                 <span>{slide.name}</span>
@@ -259,7 +253,6 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
           })}
         </div>
 
-        {/* Minimal Prev / Next Controls */}
         <div className="flex items-center gap-2.5">
           <motion.button
             type="button"
@@ -267,7 +260,7 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
             whileTap={{ scale: 0.94 }}
             onClick={() => paginate(-1)}
             aria-label="Previous table game"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F3F2E9]/15 bg-[#080A08]/80 text-[#F3F2E9] transition-colors hover:border-[#A6FF6B] hover:text-[#A6FF6B]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F6F2EB]/18 bg-[#1A0F0A]/80 text-[#F6F2EB] transition-colors hover:border-[#D9B48A] hover:text-[#D9B48A]"
           >
             <ArrowLeft className="h-4 w-4" />
           </motion.button>
@@ -277,7 +270,7 @@ export function TableGamesSlider({ slides }: TableGamesSliderProps) {
             whileTap={{ scale: 0.94 }}
             onClick={() => paginate(1)}
             aria-label="Next table game"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F3F2E9]/15 bg-[#080A08]/80 text-[#F3F2E9] transition-colors hover:border-[#A6FF6B] hover:text-[#A6FF6B]"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F6F2EB]/18 bg-[#1A0F0A]/80 text-[#F6F2EB] transition-colors hover:border-[#D9B48A] hover:text-[#D9B48A]"
           >
             <ArrowRight className="h-4 w-4" />
           </motion.button>

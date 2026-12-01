@@ -20,6 +20,8 @@ export interface BookingRequestPayload {
   gameLabel: string;
   unit: string;
   unitCount: number;
+  /** Applicable for PS5 multiplayer/team bookings (1-4 players) */
+  playersLabel?: string;
   dateISO: string;
   dateFormatted: string;
   startTime: string;
@@ -182,20 +184,29 @@ export function getAvailableHourlySlots(
  * Generates the exact structured WhatsApp booking request message.
  */
 export function buildWhatsAppBookingMessage(payload: BookingRequestPayload): string {
-  return [
+  const lines = [
     "LOOP 8 — BOOKING REQUEST",
     "",
     `Customer Name: ${payload.customerName}`,
     `Phone Number: ${payload.customerPhone}`,
     `Game: ${payload.gameLabel}`,
     `Table / Console: ${payload.unit}`,
+  ];
+
+  if (payload.playersLabel) {
+    lines.push(`Players: ${payload.playersLabel}`);
+  }
+
+  lines.push(
     `Booking Date: ${payload.dateFormatted}`,
     `Start Time: ${payload.startTime}`,
     `End Time: ${payload.endTime}`,
     `Duration: ${payload.durationHours} Hour`,
     `Total Amount: ${payload.currency}${payload.totalAmount}`,
-    "Booking Status: Pending Confirmation",
-  ].join("\n");
+    "Booking Status: Pending Confirmation"
+  );
+
+  return lines.join("\n");
 }
 
 /**

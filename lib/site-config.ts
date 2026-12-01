@@ -26,6 +26,12 @@ export interface BookingCategoryConfig {
   unitLabel: string;
 }
 
+export interface Ps5PlayerTier {
+  players: number;
+  label: string;
+  pricePerHour: number;
+}
+
 export interface BookingSettingsConfig {
   /**
    * Shop IANA timezone (e.g. "Asia/Kolkata").
@@ -51,6 +57,8 @@ export interface BookingSettingsConfig {
   durationHours: number;
   /** Maximum days in advance a customer can request a booking */
   maxAdvanceDays: number;
+  /** Per-player hourly pricing for PS5 multiplayer/team play */
+  ps5PlayerTiers: readonly Ps5PlayerTier[];
   categories: Record<BookingGameKey, BookingCategoryConfig>;
 }
 
@@ -72,6 +80,8 @@ export interface MenuCategoryItem {
   subtitle: string;
   image: string;
   alt: string;
+  /** Set true when available now; false displays a "Coming Soon" badge */
+  available: boolean;
 }
 
 export const SITE_CONFIG = {
@@ -181,6 +191,12 @@ export const SITE_CONFIG = {
     hoursConfirmed: false,
     durationHours: 1,
     maxAdvanceDays: 14,
+    ps5PlayerTiers: [
+      { players: 1, label: "1 Player", pricePerHour: 150 },
+      { players: 2, label: "2 Players", pricePerHour: 200 },
+      { players: 3, label: "3 Players", pricePerHour: 300 },
+      { players: 4, label: "4 Players", pricePerHour: 300 },
+    ],
     categories: {
       pool: {
         key: "pool",
@@ -215,9 +231,10 @@ export const SITE_CONFIG = {
         id: "snacks",
         index: "01",
         title: "Snacks",
-        subtitle: "LIGHT BITES",
-        image: "/images/menu-snacks.jpg",
-        alt: "Minimalist lounge snacks served on matte black ceramic plates",
+        subtitle: "LAY'S & LIGHT BITES",
+        image: "/images/menu-snacks-lays-clean.jpg",
+        alt: "Crispy Lay's potato chips served in a dark lounge bowl on a walnut table",
+        available: true,
       },
       {
         id: "coffee",
@@ -226,6 +243,7 @@ export const SITE_CONFIG = {
         subtitle: "HOT BREW",
         image: "/images/menu-coffee.jpg",
         alt: "Freshly brewed coffee in a matte charcoal cup on a dark slate table",
+        available: false,
       },
       {
         id: "fresh-juice",
@@ -234,6 +252,7 @@ export const SITE_CONFIG = {
         subtitle: "FRESHLY PRESSED",
         image: "/images/menu-juice.jpg",
         alt: "Freshly pressed juice in a minimalist crystal glass on dark slate",
+        available: false,
       },
       {
         id: "mojito",
@@ -242,14 +261,16 @@ export const SITE_CONFIG = {
         subtitle: "CRISP & COOL",
         image: "/images/menu-mojito.jpg",
         alt: "Fresh mint and lime mojito with crushed ice in a tall glass",
+        available: false,
       },
       {
         id: "cold-drinks",
         index: "05",
         title: "Cold Drinks",
         subtitle: "CHILLED SERVE",
-        image: "/images/menu-cold-drinks.svg",
-        alt: "Chilled sparkling cold drink over clear ice in moody café lighting",
+        image: "/images/menu-cold-drinks-real.jpg",
+        alt: "Chilled sparkling cold drink over crystal ice with condensation on a dark walnut table",
+        available: false,
       },
     ] as MenuCategoryItem[],
   },

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function BookingPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#080A08]">
+    <div className="flex min-h-screen flex-col bg-[#F6F2EB] text-[#23150F]">
       <Navbar />
       <main className="flex-1 pt-14 sm:pt-16">
         <BookingSection standalone />

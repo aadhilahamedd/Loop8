@@ -30,26 +30,26 @@ export function Footer() {
     : null;
 
   return (
-    <footer className="relative overflow-hidden border-t border-[#2B9B62]/20 bg-[#070E0A] pt-20 pb-12 felt-texture">
+    <footer className="relative overflow-hidden border-t border-[#C89D70]/20 bg-[#1A0F0A] pt-16 sm:pt-20 pb-12 coffee-atmosphere">
       {/* Large Subtle Number 8 Background Graphic */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -bottom-24 select-none font-mono text-[22rem] sm:text-[32rem] font-extrabold leading-none text-[#176B45]/[0.08]"
+        className="pointer-events-none absolute -right-10 -bottom-24 select-none font-mono text-[22rem] sm:text-[32rem] font-extrabold leading-none text-[#C89D70]/[0.07]"
       >
         8
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-12 border-b border-[#F3F2E9]/10 pb-14 lg:grid-cols-12">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="grid gap-10 sm:gap-12 border-b border-[#F6F2EB]/12 pb-12 sm:pb-14 lg:grid-cols-12">
           {/* Brand Statement */}
           <div className="lg:col-span-5">
-            <Loop8Logo size="lg" />
-            <p className="mt-7 text-2xl sm:text-3xl font-bold uppercase leading-[1.08] tracking-[-0.03em] text-[#F3F2E9]">
+            <Loop8Logo size="lg" variant="light" />
+            <p className="mt-6 sm:mt-7 text-2xl sm:text-3xl font-bold uppercase leading-[1.08] tracking-[-0.03em] text-[#F6F2EB]">
               {footerStatement.map((line, i) => (
                 <span
                   key={line}
                   className={`block ${
-                    i === footerStatement.length - 1 ? "text-[#A6FF6B]" : ""
+                    i === footerStatement.length - 1 ? "text-[#D9B48A]" : ""
                   }`}
                 >
                   {line}
@@ -60,24 +60,24 @@ export function Footer() {
 
           {/* Experiences & Play */}
           <div className="lg:col-span-2">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#8B918A]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B8A89B]">
               PLAY
             </h3>
-            <ul className="mt-5 space-y-3 text-sm text-[#F3F2E9]/78">
+            <ul className="mt-4 sm:mt-5 space-y-3 text-sm text-[#F6F2EB]/80">
               <li>
-                <Link href="/#pool" className="transition-colors hover:text-[#A6FF6B]">
+                <Link href="/#pool" className="transition-colors hover:text-[#D9B48A]">
                   Pool
                 </Link>
               </li>
               <li>
-                <Link href="/#ps5" className="transition-colors hover:text-[#A6FF6B]">
+                <Link href="/#ps5" className="transition-colors hover:text-[#D9B48A]">
                   PS5
                 </Link>
               </li>
               <li>
                 <Link
                   href="/#table-games"
-                  className="transition-colors hover:text-[#A6FF6B]"
+                  className="transition-colors hover:text-[#D9B48A]"
                 >
                   Table Games
                 </Link>
@@ -87,14 +87,14 @@ export function Footer() {
 
           {/* Club & Booking */}
           <div className="lg:col-span-2">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#8B918A]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B8A89B]">
               CLUB
             </h3>
-            <ul className="mt-5 space-y-3 text-sm text-[#F3F2E9]/78">
+            <ul className="mt-4 sm:mt-5 space-y-3 text-sm text-[#F6F2EB]/80">
               <li>
                 <Link
                   href="/#workspace"
-                  className="transition-colors hover:text-[#A6FF6B]"
+                  className="transition-colors hover:text-[#D9B48A]"
                 >
                   Workspace
                 </Link>
@@ -102,7 +102,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#snacks-drinks"
-                  className="transition-colors hover:text-[#A6FF6B]"
+                  className="transition-colors hover:text-[#D9B48A]"
                 >
                   Snacks &amp; Drinks
                 </Link>
@@ -110,7 +110,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/booking"
-                  className="transition-colors hover:text-[#A6FF6B]"
+                  className="transition-colors hover:text-[#D9B48A]"
                 >
                   Booking
                 </Link>
@@ -118,7 +118,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/#contact"
-                  className="transition-colors hover:text-[#A6FF6B]"
+                  className="transition-colors hover:text-[#D9B48A]"
                 >
                   Contact
                 </Link>
@@ -128,15 +128,15 @@ export function Footer() {
 
           {/* Contact & Social */}
           <div className="lg:col-span-3">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#8B918A]">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B8A89B]">
               CONNECT
             </h3>
-            <div className="mt-5 space-y-3 text-sm text-[#F3F2E9]/78">
+            <div className="mt-4 sm:mt-5 space-y-3 text-sm text-[#F6F2EB]/80">
               <p>{contact.address ?? "Club address to be announced"}</p>
               {contact.phoneDisplay && (
                 <a
                   href={`tel:${contact.phoneDisplay.replace(/\s+/g, "")}`}
-                  className="block transition-colors hover:text-[#A6FF6B]"
+                  className="block transition-colors hover:text-[#D9B48A]"
                 >
                   {contact.phoneDisplay}
                 </a>
@@ -148,14 +148,14 @@ export function Footer() {
                     href={contact.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#F3F2E9]/15 px-3.5 py-1.5 text-xs text-[#F3F2E9] transition-colors hover:border-[#A6FF6B] hover:text-[#A6FF6B]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#F6F2EB]/20 px-3.5 py-1.5 text-xs text-[#F6F2EB] transition-colors hover:border-[#D9B48A] hover:text-[#D9B48A]"
                   >
                     <InstagramIcon className="h-3.5 w-3.5" />
                     <span>Instagram</span>
                     <ArrowUpRight className="h-3 w-3" />
                   </a>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F3F2E9]/10 px-3.5 py-1.5 text-xs text-[#8B918A]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F6F2EB]/12 px-3.5 py-1.5 text-xs text-[#B8A89B]">
                     <InstagramIcon className="h-3.5 w-3.5" />
                     <span>Instagram (Soon)</span>
                   </span>
@@ -166,7 +166,7 @@ export function Footer() {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#2B9B62]/45 bg-[#176B45]/25 px-3.5 py-1.5 text-xs text-[#A6FF6B] transition-colors hover:bg-[#2B9B62] hover:text-[#080A08]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#C89D70]/45 bg-[#6B442E]/35 px-3.5 py-1.5 text-xs text-[#D9B48A] transition-colors hover:bg-[#F6F2EB] hover:text-[#23150F]"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     <span>WhatsApp</span>
@@ -180,10 +180,10 @@ export function Footer() {
 
         {/* Bottom Copyright Row */}
         <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <p className="font-mono text-xs text-[#8B918A]">
+          <p className="font-mono text-xs text-[#B8A89B]">
             © 2026 LOOP 8. All rights reserved.
           </p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#8B918A]/80">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B8A89B]/80">
             PREMIUM POOL &amp; PLAY CLUB
           </p>
         </div>

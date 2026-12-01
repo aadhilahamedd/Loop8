@@ -5,12 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  MapPin,
-  MessageCircle,
-  Phone,
-} from "lucide-react";
+import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 function InstagramIcon({ className }: { className?: string }) {
@@ -49,16 +44,17 @@ export function ContactSection() {
 
       gsap.fromTo(
         ".contact-reveal",
-        { y: 30, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.09,
-          ease: "power3.out",
+          duration: 0.7,
+          stagger: 0.08,
+          ease: "power2.out",
+          force3D: true,
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 80%",
+            start: "top 84%",
             once: true,
           },
         }
@@ -75,48 +71,47 @@ export function ContactSection() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-[#0B1C13] py-16 sm:py-24 lg:py-32 felt-texture"
+      className="relative w-full overflow-hidden bg-[#2B1911] py-16 sm:py-24 lg:py-32 coffee-atmosphere"
     >
-      {/* Subtle pool-ball-inspired architectural rings */}
+      {/* Subtle architectural pool-ball rings */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-28 -top-28 h-[460px] w-[460px] rounded-full border border-[#A6FF6B]/10"
+        className="pointer-events-none absolute -right-28 -top-28 h-[460px] w-[460px] rounded-full border border-[#D9B48A]/12"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-12 h-[320px] w-[320px] rounded-full border border-[#2B9B62]/20"
+        className="pointer-events-none absolute -right-12 -top-12 h-[320px] w-[320px] rounded-full border border-[#C89D70]/20"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_90%,rgba(23,107,69,0.22),transparent_48%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_10%_90%,rgba(200,157,112,0.14),transparent_48%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Heading Column */}
           <div className="lg:col-span-6">
-            <p className="contact-reveal mb-4 font-mono text-xs uppercase tracking-[0.24em] text-[#A6FF6B]">
+            <p className="contact-reveal mb-3 sm:mb-4 font-mono text-xs uppercase tracking-[0.24em] text-[#D9B48A]">
               VISIT &amp; CONNECT
             </p>
-            <h2 className="contact-reveal text-4xl sm:text-6xl font-bold uppercase leading-[0.95] tracking-[-0.035em] text-[#F3F2E9]">
+            <h2 className="contact-reveal text-[2.3rem] sm:text-6xl font-bold uppercase leading-[0.95] tracking-[-0.035em] text-[#F6F2EB]">
               YOUR NEXT GAME
               <br />
               STARTS HERE.
             </h2>
-            <p className="contact-reveal mt-6 max-w-md text-base sm:text-lg leading-relaxed text-[#F3F2E9]/78">
+            <p className="contact-reveal mt-5 sm:mt-6 max-w-md text-[15.5px] sm:text-lg leading-relaxed text-[#F6F2EB]/78">
               Bring your friends. Pick your game. We&apos;ll see you at LOOP 8.
             </p>
 
-            {/* WhatsApp CTA renders ONLY when a real number is configured */}
             {whatsappHref && (
-              <div className="contact-reveal mt-9">
+              <div className="contact-reveal mt-8">
                 <motion.a
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.97 }}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#A6FF6B] px-7 py-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#080A08] shadow-[0_0_32px_rgba(166,255,107,0.3)] transition-colors hover:bg-[#F3F2E9]"
+                  className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-[#F6F2EB] px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#23150F] transition-colors hover:bg-[#D9B48A]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>MESSAGE ON WHATSAPP</span>
@@ -128,15 +123,14 @@ export function ContactSection() {
 
           {/* Details Card Grid */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Address */}
-            <div className="contact-reveal rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08]/80 p-6">
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#176B45]/40 text-[#A6FF6B]">
+            <div className="contact-reveal rounded-2xl border border-[#F6F2EB]/14 bg-[#1E110B] p-6">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#6B442E]/45 text-[#D9B48A]">
                 <MapPin className="h-5 w-5" />
               </div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8B918A]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#B8A89B]">
                 SHOP ADDRESS
               </p>
-              <p className="mt-2 text-sm sm:text-base text-[#F3F2E9]">
+              <p className="mt-2 text-sm sm:text-base text-[#F6F2EB]">
                 {contact.address ?? "Club address to be announced"}
               </p>
               {contact.googleMapsUrl ? (
@@ -144,51 +138,49 @@ export function ContactSection() {
                   href={contact.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em] text-[#A6FF6B] hover:underline"
+                  className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em] text-[#D9B48A] hover:underline"
                 >
                   <span>OPEN IN MAPS</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               ) : (
-                <span className="mt-4 block font-mono text-[11px] text-[#8B918A]/80">
+                <span className="mt-4 block font-mono text-[11px] text-[#B8A89B]/80">
                   Google Maps link pending
                 </span>
               )}
             </div>
 
-            {/* Phone */}
-            <div className="contact-reveal rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08]/80 p-6">
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#176B45]/40 text-[#A6FF6B]">
+            <div className="contact-reveal rounded-2xl border border-[#F6F2EB]/14 bg-[#1E110B] p-6">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#6B442E]/45 text-[#D9B48A]">
                 <Phone className="h-5 w-5" />
               </div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8B918A]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#B8A89B]">
                 PHONE
               </p>
               {contact.phoneDisplay ? (
                 <a
                   href={`tel:${contact.phoneDisplay.replace(/\s+/g, "")}`}
-                  className="mt-2 block text-sm sm:text-base text-[#F3F2E9] hover:text-[#A6FF6B] transition-colors"
+                  className="mt-2 block text-sm sm:text-base text-[#F6F2EB] hover:text-[#D9B48A] transition-colors"
                 >
                   {contact.phoneDisplay}
                 </a>
               ) : (
-                <p className="mt-2 text-sm sm:text-base text-[#F3F2E9]/70">
+                <p className="mt-2 text-sm sm:text-base text-[#F6F2EB]/72">
                   Phone number to be announced
                 </p>
               )}
               {contact.hours && (
-                <p className="mt-3 font-mono text-[11px] text-[#8B918A]">
+                <p className="mt-3 font-mono text-[11px] text-[#B8A89B]">
                   {contact.hours}
                 </p>
               )}
             </div>
 
-            {/* Instagram */}
-            <div className="contact-reveal rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08]/80 p-6">
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#176B45]/40 text-[#A6FF6B]">
+            <div className="contact-reveal rounded-2xl border border-[#F6F2EB]/14 bg-[#1E110B] p-6">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#6B442E]/45 text-[#D9B48A]">
                 <InstagramIcon className="h-5 w-5" />
               </div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8B918A]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#B8A89B]">
                 INSTAGRAM
               </p>
               {contact.instagramUrl && contact.instagramHandle ? (
@@ -196,24 +188,23 @@ export function ContactSection() {
                   href={contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 text-sm sm:text-base text-[#F3F2E9] hover:text-[#A6FF6B] transition-colors"
+                  className="mt-2 inline-flex items-center gap-1.5 text-sm sm:text-base text-[#F6F2EB] hover:text-[#D9B48A] transition-colors"
                 >
                   <span>{contact.instagramHandle}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               ) : (
-                <p className="mt-2 text-sm sm:text-base text-[#F3F2E9]/70">
+                <p className="mt-2 text-sm sm:text-base text-[#F6F2EB]/72">
                   Official handle coming soon
                 </p>
               )}
             </div>
 
-            {/* WhatsApp */}
-            <div className="contact-reveal rounded-2xl border border-[#F3F2E9]/12 bg-[#080A08]/80 p-6">
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#176B45]/40 text-[#A6FF6B]">
+            <div className="contact-reveal rounded-2xl border border-[#F6F2EB]/14 bg-[#1E110B] p-6">
+              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#6B442E]/45 text-[#D9B48A]">
                 <MessageCircle className="h-5 w-5" />
               </div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8B918A]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#B8A89B]">
                 WHATSAPP
               </p>
               {whatsappHref && contact.phoneDisplay ? (
@@ -221,13 +212,13 @@ export function ContactSection() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 text-sm sm:text-base text-[#F3F2E9] hover:text-[#A6FF6B] transition-colors"
+                  className="mt-2 inline-flex items-center gap-1.5 text-sm sm:text-base text-[#F6F2EB] hover:text-[#D9B48A] transition-colors"
                 >
                   <span>Chat with LOOP 8</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
               ) : (
-                <p className="mt-2 text-sm sm:text-base text-[#F3F2E9]/70">
+                <p className="mt-2 text-sm sm:text-base text-[#F6F2EB]/72">
                   WhatsApp contact available soon
                 </p>
               )}

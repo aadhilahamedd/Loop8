@@ -29,16 +29,17 @@ export function SnacksDrinksSection() {
 
       gsap.fromTo(
         ".cafe-reveal",
-        { y: 30, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.85,
-          stagger: 0.1,
-          ease: "power3.out",
+          duration: 0.7,
+          stagger: 0.08,
+          ease: "power2.out",
+          force3D: true,
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 80%",
+            start: "top 84%",
             once: true,
           },
         }
@@ -83,36 +84,41 @@ export function SnacksDrinksSection() {
     <section
       id="snacks-drinks"
       ref={sectionRef}
-      className="relative w-full overflow-hidden bg-[#0E0D0B] py-16 sm:py-24 lg:py-32"
+      className="relative w-full overflow-hidden bg-[#23150F] py-16 sm:py-24 lg:py-32 coffee-atmosphere"
     >
-      {/* Pure radial gradient atmospheric glow (zero CSS blur) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_18%,rgba(200,155,84,0.08),transparent_42%),radial-gradient(circle_at_12%_85%,rgba(23,107,69,0.12),transparent_45%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_18%,rgba(200,157,112,0.14),transparent_42%),radial-gradient(circle_at_12%_85%,rgba(107,68,46,0.18),transparent_45%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
         {/* Header Row */}
-        <div className="mb-14 flex flex-col justify-between gap-6 border-b border-[#F3F2E9]/10 pb-10 lg:flex-row lg:items-end">
+        <div className="mb-12 sm:mb-14 flex flex-col justify-between gap-6 border-b border-[#F6F2EB]/12 pb-8 sm:pb-10 lg:flex-row lg:items-end">
           <div>
-            <p className="cafe-reveal mb-4 font-mono text-xs uppercase tracking-[0.24em] text-[#A6FF6B]">
-              {snacksAndDrinks.label}
-            </p>
-            <h2 className="cafe-reveal text-4xl sm:text-6xl font-bold uppercase leading-[0.95] tracking-[-0.035em] text-[#F3F2E9]">
+            <div className="cafe-reveal mb-3 sm:mb-4 flex flex-wrap items-center gap-3">
+              <p className="font-mono text-xs uppercase tracking-[0.24em] text-[#D9B48A]">
+                {snacksAndDrinks.label}
+              </p>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D9B48A]/45 bg-[#D9B48A]/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D9B48A]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D9B48A] animate-pulse" />
+                CAFÉ LAUNCHING SOON
+              </span>
+            </div>
+            <h2 className="cafe-reveal text-[2.25rem] sm:text-6xl font-bold uppercase leading-[0.95] tracking-[-0.035em] text-[#F6F2EB]">
               {snacksAndDrinks.heading[0]}
               <br />
-              <span className="text-[#F3F2E9]/72">
+              <span className="text-[#D9B48A]">
                 {snacksAndDrinks.heading[1]}
               </span>
             </h2>
           </div>
 
           <div className="cafe-reveal flex flex-col items-start gap-5 lg:items-end">
-            <p className="max-w-md text-base sm:text-lg leading-relaxed text-[#8B918A] lg:text-right">
-              {snacksAndDrinks.description}
+            <p className="max-w-md text-[15px] sm:text-lg leading-relaxed text-[#B8A89B] lg:text-right">
+              {snacksAndDrinks.description} Snacks available now — drinks &amp;
+              café menu launching soon.
             </p>
 
-            {/* Minimal Gallery Scroll Controls */}
             <div className="flex items-center gap-2.5">
               <motion.button
                 type="button"
@@ -120,7 +126,7 @@ export function SnacksDrinksSection() {
                 whileTap={{ scale: 0.94 }}
                 onClick={() => scrollByCard(-1)}
                 aria-label="Previous refreshment category"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F3F2E9]/15 bg-[#111511]/80 text-[#F3F2E9] transition-colors hover:border-[#A6FF6B] hover:text-[#A6FF6B]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F6F2EB]/18 bg-[#1A0F0A]/80 text-[#F6F2EB] transition-colors hover:border-[#D9B48A] hover:text-[#D9B48A]"
               >
                 <ArrowLeft className="h-4 w-4" />
               </motion.button>
@@ -130,7 +136,7 @@ export function SnacksDrinksSection() {
                 whileTap={{ scale: 0.94 }}
                 onClick={() => scrollByCard(1)}
                 aria-label="Next refreshment category"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F3F2E9]/15 bg-[#111511]/80 text-[#F3F2E9] transition-colors hover:border-[#A6FF6B] hover:text-[#A6FF6B]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F6F2EB]/18 bg-[#1A0F0A]/80 text-[#F6F2EB] transition-colors hover:border-[#D9B48A] hover:text-[#D9B48A]"
               >
                 <ArrowRight className="h-4 w-4" />
               </motion.button>
@@ -149,27 +155,36 @@ export function SnacksDrinksSection() {
               onMouseEnter={() => setActiveIndex(idx)}
               whileHover={{ y: -6 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative w-[82vw] sm:w-[320px] lg:w-[310px] shrink-0 snap-start overflow-hidden rounded-3xl border border-[#F3F2E9]/10 bg-[#121411] p-4 transition-colors hover:border-[#2B9B62]/45"
+              className="group relative w-[82vw] sm:w-[320px] lg:w-[310px] shrink-0 snap-start overflow-hidden rounded-3xl border border-[#C89D70]/20 bg-[#2E1C14] p-4 transition-colors hover:border-[#D9B48A]/55"
             >
-              <div className="cafe-card-image relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#080A08]">
+              <div className="cafe-card-image relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#1A0F0A]">
                 <Image
                   src={item.image}
                   alt={item.alt}
                   fill
                   sizes="(max-width: 640px) 82vw, 320px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-cover sepia-[0.14] transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080A08]/65 via-transparent to-transparent" />
-                <span className="absolute left-3.5 top-3.5 rounded-full border border-[#F3F2E9]/15 bg-[#080A08]/75 px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] text-[#A6FF6B] backdrop-blur-md">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1A0F0A]/65 via-transparent to-transparent" />
+                <span className="absolute left-3.5 top-3.5 rounded-full border border-[#F6F2EB]/20 bg-[#23150F]/85 px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] text-[#D9B48A]">
                   {item.index}
+                </span>
+                <span
+                  className={`absolute right-3.5 top-3.5 rounded-full px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] ${
+                    item.available
+                      ? "bg-[#F6F2EB] text-[#23150F]"
+                      : "border border-[#D9B48A]/35 bg-[#23150F]/85 text-[#F6F2EB]/85"
+                  }`}
+                >
+                  {item.available ? "Available Now" : "Coming Soon"}
                 </span>
               </div>
 
               <div className="mt-4 px-1 pb-1">
-                <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#8B918A]">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#B8A89B]">
                   {item.subtitle}
                 </span>
-                <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-[#F3F2E9] transition-colors group-hover:text-[#A6FF6B]">
+                <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-[#F6F2EB] transition-colors group-hover:text-[#D9B48A]">
                   {item.title}
                 </h3>
               </div>
@@ -177,7 +192,7 @@ export function SnacksDrinksSection() {
           ))}
         </div>
 
-        {/* Calm minimal pagination indicator */}
+        {/* Minimal pagination indicator */}
         <div className="mt-6 flex items-center justify-center gap-2">
           {items.map((item, idx) => (
             <button
@@ -200,8 +215,8 @@ export function SnacksDrinksSection() {
               aria-label={`Highlight ${item.title}`}
               className={`h-1.5 rounded-full transition-all duration-300 ${
                 activeIndex === idx
-                  ? "w-8 bg-[#A6FF6B]"
-                  : "w-2 bg-[#F3F2E9]/20 hover:bg-[#2B9B62]"
+                  ? "w-8 bg-[#D9B48A]"
+                  : "w-2 bg-[#F6F2EB]/22 hover:bg-[#C89D70]"
               }`}
             />
           ))}
